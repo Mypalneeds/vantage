@@ -77,9 +77,89 @@ FOOTER = f'''<footer class="site-footer">
 <a class="wa" data-needs-wa href="#" target="_blank" rel="noopener" aria-label="Message Vantage on WhatsApp">{WA}</a>
 <script src="assets/js/site.js"></script>'''
 
-def layout(page, title, desc, body, search=None):
-    full = SITE if page == "index.html" else f"{title} | {SITE}"
+SITE_URL = os.environ.get("SITE_URL", "https://mypalneeds.github.io/vantage/")
+ORG_ID = SITE_URL + "#organization"
+SEO = {
+  "index.html": ("Vantage Private Intelligence | Private Investigators in Nigeria", "Home"),
+  "about.html": ("About Vantage | Private Intelligence & Investigation Consultancy", "About Us"),
+  "services.html": ("Private Investigation Services in Nigeria | Vantage", "Our Services"),
+  "personal-investigations.html": ("Personal Investigations & Background Checks | Vantage", "Personal Investigations"),
+  "corporate-investigations.html": ("Corporate Investigations, Fraud & Due Diligence | Vantage", "Corporate Investigations"),
+  "approach.html": ("How a Private Investigation Works | Vantage Approach", "Our Approach"),
+  "faq.html": ("Private Investigator FAQs: Cost, Confidentiality, Timelines | Vantage", "FAQs"),
+  "contact.html": ("Contact a Private Investigator Confidentially | Vantage", "Contact Us"),
+  "privacy.html": ("Privacy Policy | Vantage Private Intelligence", "Privacy Policy"),
+  "404.html": ("Page Not Found | Vantage Private Intelligence", "Page not found"),
+}
+PAGE_TYPE = {"about.html": "AboutPage", "contact.html": "ContactPage", "faq.html": "FAQPage"}
+SERVICE_LIST = [
+  ("Personal Investigations", "personal-investigations.html", "Discreet, lawful investigative assistance for individuals dealing with sensitive personal circumstances and unresolved questions."),
+  ("Corporate Investigations", "corporate-investigations.html", "Investigative support for organisations facing suspected misconduct, internal fraud, workplace incidents and third-party risk."),
+  ("Background Verification", "services.html#background-verification", "Verification of identities, employment history, educational credentials, professional references and lawfully accessible public records."),
+  ("Surveillance and Observation", "services.html#surveillance", "Structured, legally authorised observation assignments to establish facts and document relevant activity."),
+  ("Due Diligence and Intelligence", "services.html#due-diligence", "Business background research, relationship mapping and pre-transaction verification before partnerships and deals."),
+  ("Missing Persons Enquiries", "services.html#missing-persons", "Responsible assistance with locating individuals through lawful records research and review of available leads."),
+]
+
+def org_ld():
+    return {
+      "@type": ["ProfessionalService", "Organization"], "@id": ORG_ID,
+      "name": "Vantage Private Intelligence", "legalName": "Vantage Private Intelligence and Investigations",
+      "alternateName": ["Vantage", "Vantage Private Intelligence and Investigations", "Vantage PI"],
+      "slogan": "The truth is worth finding.",
+      "description": "Private investigation and intelligence consultancy providing discreet, lawful investigative services to individuals, families, legal professionals and organisations.",
+      "url": SITE_URL, "logo": SITE_URL + "assets/brand/favicon-512.png", "image": SITE_URL + "assets/img/01-hero-architecture.jpg",
+      "email": "info@vantage.com", "areaServed": {"@type": "Country", "name": "Nigeria"},
+      "knowsAbout": ["Private investigation", "Background verification", "Corporate investigations", "Fraud enquiries", "Due diligence", "Surveillance and observation", "Missing persons enquiries", "Corporate intelligence"],
+      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Investigative services", "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "url": SITE_URL + u, "description": d}} for n, u, d in SERVICE_LIST]},
+    }
+
+def ld_for(page, title, desc, faqs):
+    url = SITE_URL + ("" if page == "index.html" else page)
+    graph = [org_ld()]
+    if True:
+        graph.append({"@type": "WebSite", "@id": SITE_URL + "#website", "url": SITE_URL, "name": "Vantage Private Intelligence", "publisher": {"@id": ORG_ID}, "inLanguage": "en-GB"})
+    wp = {"@type": PAGE_TYPE.get(page, "WebPage"), "@id": url + "#webpage", "url": url, "name": title, "description": desc,
+          "isPartOf": {"@id": SITE_URL + "#website"}, "about": {"@id": ORG_ID}, "inLanguage": "en-GB",
+          "primaryImageOfPage": SITE_URL + "assets/img/01-hero-architecture.jpg"}
+    if page != "index.html":
+        wp["breadcrumb"] = {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL},
+            {"@type": "ListItem", "position": 2, "name": SEO[page][1], "item": url}]}
+    if faqs:
+        wp["mainEntity"] = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in faqs]
+        if wp["@type"] != "FAQPage":
+            wp["@type"] = [wp["@type"], "FAQPage"]
+    graph.append(wp)
+    if page in ("personal-investigations.html", "corporate-investigations.html"):
+        n, u, d = [s for s in SERVICE_LIST if s[1] == page][0]
+        graph.append({"@type": "Service", "name": n, "serviceType": n, "description": d, "url": url, "provider": {"@id": ORG_ID}, "areaServed": {"@type": "Country", "name": "Nigeria"}})
+    if page == "services.html":
+        graph.append({"@type": "ItemList", "name": "Vantage investigative services", "itemListElement": [
+            {"@type": "ListItem", "position": i, "item": {"@type": "Service", "name": n, "url": SITE_URL + u, "description": d, "provider": {"@id": ORG_ID}}} for i, (n, u, d) in enumerate(SERVICE_LIST, 1)]})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+
+DESC = {
+  "index.html": "Vantage Private Intelligence: discreet, lawful private investigations in Nigeria for individuals, families and businesses. Request a confidential consultation.",
+  "about.html": "Vantage is a private intelligence and investigation consultancy built on confidentiality, integrity and evidence-led, lawful methods. Learn how we work.",
+  "services.html": "Personal and corporate investigations, background verification, surveillance, due diligence and missing persons enquiries in Nigeria. Lawful and discreet.",
+  "personal-investigations.html": "Discreet personal investigations: background checks, identity and information verification and sensitive personal enquiries. Lawful and confidential.",
+  "corporate-investigations.html": "Corporate investigations for employee misconduct, internal fraud, workplace incidents and vendor or partner due diligence. Objective, lawful reporting.",
+  "approach.html": "How a Vantage private investigation works: five stages from understanding your situation to objective reporting, with scope and cost agreed first.",
+  "faq.html": "Answers on private investigator cost, confidentiality, timelines, anonymous enquiries and working outside Nigeria, from Vantage Private Intelligence.",
+  "contact.html": "Contact Vantage Private Intelligence for a confidential consultation with a private investigator. Share a short outline; no obligation to proceed.",
+  "privacy.html": "How Vantage Private Intelligence collects, uses, protects and retains personal information under the Nigeria Data Protection Act 2023.",
+}
+
+def layout(page, title, desc, body, search=None, faqs=None):
+    full = SEO[page][0]
+    desc = DESC.get(page, desc)
+    url = SITE_URL + ("" if page == "index.html" else page)
     s = f'\n<meta name="claude:search" content="{search}">' if search else ""
+    robots = "noindex, follow" if page == "404.html" else "index, follow, max-image-preview:large, max-snippet:-1"
+    canon = "" if page == "404.html" else f'\n<link rel="canonical" href="{url}">'
+    preload = '\n<link rel="preload" as="image" href="assets/img/01-hero-architecture.jpg" fetchpriority="high">' if page == "index.html" else ""
     return f'''<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -87,19 +167,34 @@ def layout(page, title, desc, body, search=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full}</title>{s}
 <meta name="description" content="{desc}">
+<meta name="robots" content="{robots}">{canon}
 <meta name="theme-color" content="#101A29">
+<meta name="author" content="Vantage Private Intelligence">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Vantage Private Intelligence">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="{url}">
 <meta property="og:title" content="{full}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="assets/img/01-hero-architecture.jpg">
+<meta property="og:image" content="{SITE_URL}assets/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vantage Private Intelligence. The truth is worth finding.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{full}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{SITE_URL}assets/img/og-card.jpg">
 <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/brand/favicon-180.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">{preload}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{ld_for(page, full, desc, faqs)}</script>
 </head>
 <body>
 {header(page)}
@@ -110,6 +205,18 @@ def layout(page, title, desc, body, search=None):
 </body>
 </html>
 '''
+
+def qa_section(faqs, title="Quick answers"):
+    rows = "".join(f'<li><h3>{q}</h3><p>{a}</p></li>' for q, a in faqs)
+    return f'''<section class="sec qa-sec">
+  <div class="wrap">
+    {head(title, "Questions people ask us.")}
+    <div class="grid"><ul class="qa">{rows}</ul></div>
+  </div>
+</section>'''
+
+def crumbs(name):
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span></nav>'
 
 def page_head(label, h1, lead, extra=""):
     return f'''<section class="page-head">
@@ -129,12 +236,26 @@ def head(label, h2, intro=""):
     return f'<div class="grid head"><p class="label">{label}</p><h2>{h2}</h2>{i}</div>'
 
 def close(h2, lead, btn="Request a confidential consultation", href="contact.html", cls="black"):
-    return f'''<section class="close {cls}">
+    steps = [("Share a short outline", "Use the enquiry form or email. Share only what you are comfortable with."),
+             ("We assess it in confidence", "We confirm whether the matter is appropriate and lawful for us to take on."),
+             ("Agree the way forward", "Scope, timelines and costs are set out before any work begins.")]
+    st = "".join(f'<li><span class="k">Step {i}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for i, (t, d) in enumerate(steps, 1))
+    return f'''<section class="close">
+  <img class="close-img" src="assets/img/09-private-corridor.jpg" alt="" loading="lazy" width="1920" height="1080">
   <div class="wrap grid">
-    <h2>{h2}</h2>
-    <p class="lead">{lead}</p>
-    <div class="actions"><a class="btn" href="{href}">{btn} {ARR}</a></div>
+    <div class="close-main">
+      <p class="label">Confidential consultation</p>
+      <h2>{h2}</h2>
+      <p class="lead">{lead}</p>
+      <div class="actions"><a class="btn" href="{href}">{btn} {ARR}</a><a class="btn btn-line" data-email href="mailto:info@vantage.com">Email us</a></div>
+      <p class="close-note">{LOCK} Discretion. Intelligence. Evidence.</p>
+    </div>
+    <div class="close-panel">
+      <p class="label">What happens next</p>
+      <ol>{st}</ol>
+    </div>
   </div>
+  <div class="close-mark" aria-hidden="true"><span>VANTAGE</span><span>VANTAGE</span></div>
 </section>'''
 
 def lst(items):
@@ -154,6 +275,38 @@ SERVICES = [
     ("Due Diligence", "Research and verification support before important business relationships, partnerships and transactions.", "services.html#due-diligence"),
     ("Missing Persons Enquiries", "Assistance with locating individuals through lawful, ethical investigative methods and appropriate information channels.", "services.html#missing-persons"),
 ]
+
+
+PAGE_FAQS = {
+  "index.html": [
+    ("What does Vantage Private Intelligence do?", "Vantage is a private investigation and intelligence consultancy. We provide discreet, lawful investigative services, including personal and corporate investigations, background verification, surveillance and observation, due diligence and missing persons enquiries."),
+    ("Who does Vantage work with?", "Individuals, families, legal professionals and organisations who need to establish facts, address uncertainty or verify information before making an important decision."),
+    ("How do I start a confidential enquiry?", 'Send a short outline through the <a href="contact.html">contact page</a> or by email. We assess the matter in confidence and confirm whether it is appropriate and lawful for us to take on before any work begins.'),
+  ],
+  "about.html": [
+    ("What is Vantage Private Intelligence?", "A professional investigation and intelligence consultancy that helps individuals and organisations navigate uncertainty through structured, discreet and responsible investigative services."),
+    ("What principles guide Vantage?", "Confidentiality, integrity, precision, professionalism, accountability and discretion. Every investigation has a clear objective, respects privacy and applicable law, and ends in objective reporting."),
+  ],
+  "services.html": [
+    ("What services does a private investigator at Vantage offer?", "Personal investigations, corporate investigations, background verification, surveillance and observation, due diligence and intelligence, and missing persons enquiries. Every request is subject to case assessment, legal restrictions and authorisation."),
+    ("What will Vantage not do?", "We do not undertake work involving unlawful access, harassment, stalking or privacy violations, and we do not guarantee a particular outcome."),
+    ("How do I know which service I need?", 'You do not need to know in advance. Describe your situation through the <a href="contact.html">contact page</a> and we will recommend an appropriate, lawful course of action.'),
+  ],
+  "personal-investigations.html": [
+    ("What is a personal investigation?", "A discreet, lawful enquiry carried out for an individual or family to establish facts about a sensitive personal matter, such as verifying someone&rsquo;s background, identity or information they have provided."),
+    ("Is a personal investigation legal?", "It must be. We assess every request first and only proceed with work that is appropriate and lawful. Identity and authorisation checks may be required before certain services are accepted."),
+    ("What should I share in my first message?", "A short outline of your concern is enough. Please do not send evidence or identity documents with an initial enquiry; if documents are needed, we arrange a secure process."),
+  ],
+  "corporate-investigations.html": [
+    ("What is a corporate investigation?", "A structured fact-finding exercise for an organisation, used to understand suspected employee misconduct, internal fraud, workplace incidents or risks connected with vendors and business partners."),
+    ("When should a business commission a corporate investigation?", "When inconsistencies, suspected misconduct or unusual activity arise, or before entering an important partnership or transaction, so that decisions rest on reliable information."),
+    ("What does the organisation receive at the end?", "Relevant findings, communicated in a clear, objective and professional report or another deliverable agreed at the start."),
+  ],
+  "approach.html": [
+    ("How does a private investigation with Vantage work?", "In five stages: understanding the situation, defining the objective, planning the investigation, conducting it with lawful methods once authorised, and reporting relevant findings."),
+    ("Are scope and cost agreed before work starts?", "Yes. The proposed approach, scope, timelines and costs are outlined during planning, and the investigation proceeds only once it is authorised and agreed."),
+  ],
+}
 
 pages = {}
 
@@ -433,7 +586,6 @@ page_head("Frequently asked questions", "Questions, answered plainly.", "<p>If y
   <div class="wrap grid">
     <p class="label" style="border-top:1px solid var(--rule-strong);padding-top:20px;margin:0">{len(faqs)} questions</p>
     <div class="faq">{faq_html}</div>
-    <script type="application/ld+json">{faq_ld}</script>
   </div>
 </section>
 ''' + close("Still have a question?", "Speak with our team. Initial enquiries are handled with discretion.", btn="Contact us"))
@@ -525,9 +677,53 @@ BASE = os.environ.get("BASE_PATH", "/")
 for fn, v in pages.items():
     title, desc, body = v[0], v[1], v[2]
     search = v[3] if len(v) > 3 else None
-    html = layout(fn, title, desc, body, search)
+    pf = PAGE_FAQS.get(fn)
+    if fn == "faq.html":
+        pf = faqs
+    elif pf:
+        i = body.rfind('<section class="close')
+        body = (body[:i] + qa_section(pf) + "\n" + body[i:]) if i != -1 else body + qa_section(pf)
+    if fn != "index.html" and fn != "404.html":
+        body = body.replace('<p class="label">', crumbs(SEO[fn][1]) + '<p class="label">', 1)
+    html = layout(fn, title, desc, body, search, pf)
     if fn == "404.html":
         html = html.replace("<head>\n", f'<head>\n<base href="{BASE}">\n', 1)
     with open(os.path.join(OUT, fn), "w") as f:
         f.write(html)
-print("wrote", len(pages), "pages")
+
+from datetime import date
+today = date.today().isoformat()
+prio = {"index.html": "1.0", "services.html": "0.9", "personal-investigations.html": "0.9", "corporate-investigations.html": "0.9", "contact.html": "0.8", "faq.html": "0.8", "about.html": "0.7", "approach.html": "0.7", "privacy.html": "0.3"}
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for fn, pr in prio.items():
+    sm.append(f"  <url><loc>{SITE_URL}{'' if fn == 'index.html' else fn}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>")
+sm.append("</urlset>")
+open(os.path.join(OUT, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
+open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
+
+def plain(t): return re.sub("<[^>]+>", "", t).replace("&rsquo;", "'").replace("&ldquo;", '"').replace("&rdquo;", '"').replace("&amp;", "&")
+L = ["# Vantage Private Intelligence", "",
+     "> Vantage Private Intelligence and Investigations is a private investigation and intelligence consultancy serving individuals, families, legal professionals and organisations, with Nigeria as its primary market. Tagline: The truth is worth finding. It provides discreet, lawful investigative services and does not guarantee outcomes.", "",
+     "Contact: info@vantage.com. Enquiries: " + SITE_URL + "contact.html", "",
+     "## Services"]
+for n, u, d in SERVICE_LIST:
+    L.append(f"- [{n}]({SITE_URL}{u}): {d}")
+L += ["", "## How an engagement works",
+      "1. Understanding the situation: the client's concerns and the nature of the enquiry.",
+      "2. Defining the objective: what needs to be established and whether the work is appropriate.",
+      "3. Planning: approach, scope, timelines and costs are outlined.",
+      "4. Conducting the investigation: only once authorised and agreed, using lawful methods.",
+      "5. Reporting: findings in a clear, objective, professional format.", "",
+      "## Boundaries",
+      "- No unlawful access, harassment, stalking or privacy violations.",
+      "- No guaranteed outcomes; costs depend on nature, complexity, location, duration and resources and are quoted after assessment.",
+      "- Sensitive documents are not collected through ordinary email or web forms.", "",
+      "## Frequently asked questions"]
+for q, a in faqs:
+    L.append(f"- Q: {plain(q)} A: {plain(a)}")
+for fn, items in PAGE_FAQS.items():
+    for q, a in items:
+        L.append(f"- Q: {plain(q)} A: {plain(a)}")
+L += ["", "## Pages"] + [f"- [{SEO[fn][1]}]({SITE_URL}{'' if fn == 'index.html' else fn})" for fn in prio]
+open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(L) + "\n")
+print("wrote", len(pages), "pages + sitemap, robots, llms.txt")

@@ -1,0 +1,61 @@
+# Vantage Private Intelligence
+
+> Vantage Private Intelligence and Investigations is a private investigation and intelligence consultancy serving individuals, families, legal professionals and organisations, with Nigeria as its primary market. Tagline: The truth is worth finding. It provides discreet, lawful investigative services and does not guarantee outcomes.
+
+Contact: info@vantage.com. Enquiries: https://mypalneeds.github.io/vantage/contact.html
+
+## Services
+- [Personal Investigations](https://mypalneeds.github.io/vantage/personal-investigations.html): Discreet, lawful investigative assistance for individuals dealing with sensitive personal circumstances and unresolved questions.
+- [Corporate Investigations](https://mypalneeds.github.io/vantage/corporate-investigations.html): Investigative support for organisations facing suspected misconduct, internal fraud, workplace incidents and third-party risk.
+- [Background Verification](https://mypalneeds.github.io/vantage/services.html#background-verification): Verification of identities, employment history, educational credentials, professional references and lawfully accessible public records.
+- [Surveillance and Observation](https://mypalneeds.github.io/vantage/services.html#surveillance): Structured, legally authorised observation assignments to establish facts and document relevant activity.
+- [Due Diligence and Intelligence](https://mypalneeds.github.io/vantage/services.html#due-diligence): Business background research, relationship mapping and pre-transaction verification before partnerships and deals.
+- [Missing Persons Enquiries](https://mypalneeds.github.io/vantage/services.html#missing-persons): Responsible assistance with locating individuals through lawful records research and review of available leads.
+
+## How an engagement works
+1. Understanding the situation: the client's concerns and the nature of the enquiry.
+2. Defining the objective: what needs to be established and whether the work is appropriate.
+3. Planning: approach, scope, timelines and costs are outlined.
+4. Conducting the investigation: only once authorised and agreed, using lawful methods.
+5. Reporting: findings in a clear, objective, professional format.
+
+## Boundaries
+- No unlawful access, harassment, stalking or privacy violations.
+- No guaranteed outcomes; costs depend on nature, complexity, location, duration and resources and are quoted after assessment.
+- Sensitive documents are not collected through ordinary email or web forms.
+
+## Frequently asked questions
+- Q: Is my enquiry confidential? A: We treat enquiries as sensitive and apply appropriate confidentiality and information-handling practices. Specific confidentiality arrangements are explained before engagement.
+- Q: How do I hire a private investigator? A: Begin by submitting an enquiry through our contact page. Our team can review your requirements and determine whether the matter falls within our services.
+- Q: How much does a private investigation cost? A: Costs depend on the nature, complexity, location, duration and resources required for an investigation. A quotation is provided following an initial assessment.
+- Q: How long does an investigation take? A: There is no universal timeline. Duration depends on the assignment, available information and investigative requirements.
+- Q: Can I request an investigation anonymously? A: You may make an initial enquiry without disclosing unnecessary personal information. However, identity and authorisation checks may be required before certain services can be accepted.
+- Q: Do you guarantee results? A: No responsible investigation agency should guarantee a particular outcome. We commit to professional processes, appropriate investigative methods and honest reporting.
+- Q: Do you operate outside Nigeria? A: Service availability should be confirmed during consultation. Any work outside our operational jurisdiction may require appropriate local partners and legal authorisation.
+- Q: What does Vantage Private Intelligence do? A: Vantage is a private investigation and intelligence consultancy. We provide discreet, lawful investigative services, including personal and corporate investigations, background verification, surveillance and observation, due diligence and missing persons enquiries.
+- Q: Who does Vantage work with? A: Individuals, families, legal professionals and organisations who need to establish facts, address uncertainty or verify information before making an important decision.
+- Q: How do I start a confidential enquiry? A: Send a short outline through the contact page or by email. We assess the matter in confidence and confirm whether it is appropriate and lawful for us to take on before any work begins.
+- Q: What is Vantage Private Intelligence? A: A professional investigation and intelligence consultancy that helps individuals and organisations navigate uncertainty through structured, discreet and responsible investigative services.
+- Q: What principles guide Vantage? A: Confidentiality, integrity, precision, professionalism, accountability and discretion. Every investigation has a clear objective, respects privacy and applicable law, and ends in objective reporting.
+- Q: What services does a private investigator at Vantage offer? A: Personal investigations, corporate investigations, background verification, surveillance and observation, due diligence and intelligence, and missing persons enquiries. Every request is subject to case assessment, legal restrictions and authorisation.
+- Q: What will Vantage not do? A: We do not undertake work involving unlawful access, harassment, stalking or privacy violations, and we do not guarantee a particular outcome.
+- Q: How do I know which service I need? A: You do not need to know in advance. Describe your situation through the contact page and we will recommend an appropriate, lawful course of action.
+- Q: What is a personal investigation? A: A discreet, lawful enquiry carried out for an individual or family to establish facts about a sensitive personal matter, such as verifying someone's background, identity or information they have provided.
+- Q: Is a personal investigation legal? A: It must be. We assess every request first and only proceed with work that is appropriate and lawful. Identity and authorisation checks may be required before certain services are accepted.
+- Q: What should I share in my first message? A: A short outline of your concern is enough. Please do not send evidence or identity documents with an initial enquiry; if documents are needed, we arrange a secure process.
+- Q: What is a corporate investigation? A: A structured fact-finding exercise for an organisation, used to understand suspected employee misconduct, internal fraud, workplace incidents or risks connected with vendors and business partners.
+- Q: When should a business commission a corporate investigation? A: When inconsistencies, suspected misconduct or unusual activity arise, or before entering an important partnership or transaction, so that decisions rest on reliable information.
+- Q: What does the organisation receive at the end? A: Relevant findings, communicated in a clear, objective and professional report or another deliverable agreed at the start.
+- Q: How does a private investigation with Vantage work? A: In five stages: understanding the situation, defining the objective, planning the investigation, conducting it with lawful methods once authorised, and reporting relevant findings.
+- Q: Are scope and cost agreed before work starts? A: Yes. The proposed approach, scope, timelines and costs are outlined during planning, and the investigation proceeds only once it is authorised and agreed.
+
+## Pages
+- [Home](https://mypalneeds.github.io/vantage/)
+- [Our Services](https://mypalneeds.github.io/vantage/services.html)
+- [Personal Investigations](https://mypalneeds.github.io/vantage/personal-investigations.html)
+- [Corporate Investigations](https://mypalneeds.github.io/vantage/corporate-investigations.html)
+- [Contact Us](https://mypalneeds.github.io/vantage/contact.html)
+- [FAQs](https://mypalneeds.github.io/vantage/faq.html)
+- [About Us](https://mypalneeds.github.io/vantage/about.html)
+- [Our Approach](https://mypalneeds.github.io/vantage/approach.html)
+- [Privacy Policy](https://mypalneeds.github.io/vantage/privacy.html)
