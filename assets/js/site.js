@@ -12,6 +12,7 @@ var VANTAGE = {
 
 (function () {
   "use strict";
+  document.documentElement.classList.add("js");
 
   /* ---- Contact details ---- */
   function fmtPhone(d) { return "+" + d.replace(/^(\d{3})(\d{3})(\d{3})(\d+)$/, "$1 $2 $3 $4"); }
@@ -50,6 +51,49 @@ var VANTAGE = {
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); toggle.focus(); } });
     window.matchMedia("(min-width: 1181px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
+  }
+
+  /* ---- Header shadow on scroll ---- */
+  var hdr = document.querySelector(".site-header");
+  function onScroll() { if (hdr) hdr.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* ---- Scroll reveal with stagger ---- */
+  var groups = [".head", ".plate", ".cols > *", ".pull", ".after", ".index li", ".rows li", ".steps li", ".values li", ".pair > div", ".svc", ".split .ph", ".split .tx", ".faq details", ".close h2", ".close .lead", ".close .actions", ".details", ".form", ".fine", ".prose"];
+  var targets = [];
+  groups.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (el.closest(".hero")) return;
+      var i = Array.prototype.indexOf.call(el.parentElement.children, el);
+      el.classList.add("rv");
+      if (/li$|> div$|> \*$|details$/.test(sel)) el.style.setProperty("--d", Math.min(i, 6) * 0.08 + "s");
+      targets.push(el);
+    });
+  });
+  if ("IntersectionObserver" in window) {
+    var revealer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); revealer.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    targets.forEach(function (el) { revealer.observe(el); });
+  } else { targets.forEach(function (el) { el.classList.add("in"); }); }
+
+  /* ---- Gentle parallax on full-width photos ---- */
+  var plates = document.querySelectorAll(".plate img, .hero-img");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && plates.length) {
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        plates.forEach(function (img) {
+          var r = img.parentElement.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > innerHeight) return;
+          var off = (r.top + r.height / 2 - innerHeight / 2) * -0.06;
+          img.style.transform = "translateY(" + off.toFixed(1) + "px) scale(1.08)";
+        });
+        ticking = false;
+      });
+    }, { passive: true });
   }
 
   /* ---- Enquiry form ----

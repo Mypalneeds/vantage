@@ -188,6 +188,7 @@ pages["index.html"] = ("Home", "Discreet private investigation and intelligence 
     </div>
   </div>
 </section>
+<div class="ticker" aria-hidden="true"><div class="track">{"".join(f"<span>{w}</span>" for w in ["Confidentiality","Integrity","Precision","Professionalism","Accountability","Discretion"]*4)}</div></div>
 
 <section class="sec">
   <div class="wrap">
@@ -203,7 +204,7 @@ pages["index.html"] = ("Home", "Discreet private investigation and intelligence 
   </div>
 </section>
 
-<section class="sec sec-top">
+<section class="sec tint">
   <div class="wrap">
     {head("Services", "Investigative services built around the questions that matter.")}
     <ul class="index">{index_list}</ul>
@@ -226,7 +227,7 @@ pages["index.html"] = ("Home", "Discreet private investigation and intelligence 
   </div>
 </section>
 
-<section class="sec sec-top">
+<section class="sec tint">
   <div class="wrap">
     <div class="split">
       <figure class="ph"><img src="assets/img/05-confidential-records.jpg" alt="A leather folio and papers on a dark desk" loading="lazy" width="1920" height="1440"></figure>
@@ -291,7 +292,7 @@ page_head("About Vantage", "Intelligence with purpose. Investigations with integ
   </div>
 </section>
 
-<section class="sec sec-top">
+<section class="sec tint">
   <div class="wrap">
     {head("Core values", "The standards behind every engagement.")}
     <div class="grid"><ul class="values">{values_html}</ul></div>
@@ -347,7 +348,7 @@ page_head("Personal investigations", "Some questions deserve more than assumptio
     </div>
   </div>
 </section>
-<section class="sec sec-top">
+<section class="sec tint">
   <div class="wrap">
     <div class="split">
       <figure class="ph"><img src="assets/img/08-evidence-notes.jpg" alt="A person writing notes beside a stack of documents" loading="lazy" width="1920" height="1440"></figure>
@@ -376,7 +377,7 @@ page_head("Corporate investigations", "Protecting business interests begins with
     </div>
   </div>
 </section>
-<section class="sec sec-top">
+<section class="sec tint">
   <div class="wrap">
     <div class="split rev">
       <figure class="ph"><img src="assets/img/07-due-diligence-city.jpg" alt="Modern office buildings reflected in glass" loading="lazy" width="1920" height="1280"></figure>
