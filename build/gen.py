@@ -176,20 +176,18 @@ steps = [
 steps_html = "".join(f'<li><span class="k">Step {i}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(steps, 1))
 
 pages["index.html"] = ("Home", "Discreet private investigation and intelligence services for individuals, families and organisations seeking clarity, reliable information and factual answers.", f'''
-<section class="page-head home-head">
+<section class="hero">
+  <img class="hero-img" src="assets/img/01-hero-architecture.jpg" alt="" width="1920" height="1080" fetchpriority="high">
   <div class="wrap grid">
     <p class="label">Private intelligence. Professional investigations.</p>
     <h1>When the truth matters, leave nothing to assumption.</h1>
-    <div class="lead" style="margin-top:clamp(36px,4vw,56px)">
-      <p>Vantage Private Intelligence provides discreet investigative and intelligence services to individuals, families and organisations seeking clarity, reliable information and factual answers.</p>
-    </div>
-    <div class="side">
-      <div class="actions"><a class="btn" href="contact.html">Request a confidential consultation {ARR}</a><a class="btn btn-line" href="services.html">Explore our services</a></div>
-      <p class="small muted" style="display:flex;gap:10px;align-items:center;margin:0">{LOCK} Your enquiry is handled with discretion. Your privacy matters.</p>
+    <div class="lead"><p>Vantage Private Intelligence provides discreet investigative and intelligence services to individuals, families and organisations seeking clarity, reliable information and factual answers.</p></div>
+    <div class="actions"><a class="btn" href="contact.html">Request a confidential consultation {ARR}</a><a class="btn btn-line" href="services.html">Explore our services</a></div>
+    <div class="hero-foot">
+      <span>Discretion</span><span>Intelligence</span><span>Evidence</span><span class="trust">{LOCK} Your enquiry is handled with discretion. Your privacy matters.</span>
     </div>
   </div>
 </section>
-{plate("01-hero-architecture.jpg", "A darkened office looking out over a city skyline at dusk")}
 
 <section class="sec">
   <div class="wrap">
