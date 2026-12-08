@@ -1,0 +1,534 @@
+"""Builds the Vantage static site. Usage: python3 gen.py OUTPUT_DIR"""
+import os, sys, json, re
+from urllib.parse import quote
+
+OUT = sys.argv[1]
+SITE = "Vantage Private Intelligence"
+
+ARR = '<svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h17M12.5 .5 17 5l-4.5 4.5"/></svg>'
+LOCK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="1"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>'
+WA = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.230-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.230 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>'
+
+LOGO_W, LOGO_H = 926, 146
+
+def cur(page, href):
+    return ' aria-current="page"' if page == href else ""
+
+def header(page):
+    links = [("services.html", "Services"), ("personal-investigations.html", "Personal"),
+             ("corporate-investigations.html", "Corporate"), ("approach.html", "Approach"),
+             ("about.html", "About"), ("faq.html", "FAQs"), ("contact.html", "Contact")]
+    nav = "\n      ".join(f'<a href="{h}"{cur(page,h)}>{t}</a>' for h, t in links)
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Vantage Private Intelligence and Investigations, home"><img src="assets/brand/logo-navy.png" alt="Vantage Private Intelligence and Investigations" width="{LOGO_W}" height="{LOGO_H}"></a>
+    <button class="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {nav}
+      <a class="btn" href="contact.html">Request a consultation</a>
+    </nav>
+  </div>
+</header>'''
+
+FOOTER = f'''<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid top">
+      <div class="f-brand">
+        <a href="index.html" aria-label="Vantage, home"><img src="assets/brand/logo-white.png" alt="Vantage Private Intelligence and Investigations" width="{LOGO_W}" height="{LOGO_H}" loading="lazy"></a>
+        <p class="tag">The truth is worth finding.</p>
+      </div>
+      <div class="f-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="personal-investigations.html">Personal investigations</a></li>
+          <li><a href="corporate-investigations.html">Corporate investigations</a></li>
+          <li><a href="services.html#background-verification">Background verification</a></li>
+          <li><a href="services.html#surveillance">Surveillance and observation</a></li>
+          <li><a href="services.html#due-diligence">Due diligence</a></li>
+          <li><a href="services.html#missing-persons">Missing persons enquiries</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Vantage</h4>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="approach.html">Our approach</a></li>
+          <li><a href="faq.html">FAQs</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a data-email data-fill href="mailto:info@vantage.com">info@vantage.com</a></li>
+          <li data-needs-phone><a data-fill href="#">Telephone</a></li>
+          <li data-needs-wa><a data-fill href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="contact.html">Confidential enquiry</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>&copy; <span id="year">2026</span> Vantage Private Intelligence and Investigations</span>
+      <span>Confidentiality is our standard.</span>
+    </div>
+  </div>
+</footer>
+<a class="wa" data-needs-wa href="#" target="_blank" rel="noopener" aria-label="Message Vantage on WhatsApp">{WA}</a>
+<script src="assets/js/site.js"></script>'''
+
+def layout(page, title, desc, body, search=None):
+    full = SITE if page == "index.html" else f"{title} | {SITE}"
+    s = f'\n<meta name="claude:search" content="{search}">' if search else ""
+    return f'''<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{full}</title>{s}
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#101A29">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{full}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="assets/img/01-hero-architecture.jpg">
+<link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/brand/favicon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+{header(page)}
+<main id="main">
+{body}
+</main>
+{FOOTER}
+</body>
+</html>
+'''
+
+def page_head(label, h1, lead, extra=""):
+    return f'''<section class="page-head">
+  <div class="wrap grid">
+    <p class="label">{label}</p>
+    <h1>{h1}</h1>
+    <div class="lead">{lead}</div>
+    {extra}
+  </div>
+</section>'''
+
+def plate(img, alt, cls=""):
+    return f'<figure class="plate {cls}"><img src="assets/img/{img}" alt="{alt}" width="1920" height="1080"></figure>'
+
+def head(label, h2, intro=""):
+    i = f'<p class="intro">{intro}</p>' if intro else ""
+    return f'<div class="grid head"><p class="label">{label}</p><h2>{h2}</h2>{i}</div>'
+
+def close(h2, lead, btn="Request a confidential consultation", href="contact.html", cls="black"):
+    return f'''<section class="close {cls}">
+  <div class="wrap grid">
+    <h2>{h2}</h2>
+    <p class="lead">{lead}</p>
+    <div class="actions"><a class="btn" href="{href}">{btn} {ARR}</a></div>
+  </div>
+</section>'''
+
+def lst(items):
+    return '<ul class="list">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+
+TYPES = {
+    "personal": "Personal investigation", "corporate": "Corporate investigation",
+    "background-verification": "Background verification", "surveillance": "Surveillance and observation",
+    "due-diligence": "Due diligence and intelligence", "missing-persons": "Missing persons enquiry",
+}
+
+SERVICES = [
+    ("Personal Investigations", "Discreet investigative assistance for individuals dealing with sensitive personal circumstances and unresolved questions.", "personal-investigations.html"),
+    ("Corporate Investigations", "Helping businesses understand potential misconduct, internal concerns, fraud indicators and other organisational risks.", "corporate-investigations.html"),
+    ("Background Verification", "Responsible verification of relevant identities, professional histories, credentials and available records.", "services.html#background-verification"),
+    ("Surveillance and Observation", "Lawful, authorised observation assignments designed to establish facts and document relevant activities.", "services.html#surveillance"),
+    ("Due Diligence", "Research and verification support before important business relationships, partnerships and transactions.", "services.html#due-diligence"),
+    ("Missing Persons Enquiries", "Assistance with locating individuals through lawful, ethical investigative methods and appropriate information channels.", "services.html#missing-persons"),
+]
+
+pages = {}
+
+# ================= HOME =================
+index_list = "".join(f'<li><a href="{h}"><h3>{t}</h3><p>{d}</p><span class="go">{ARR}</span></a></li>' for t, d, h in SERVICES)
+why = [
+    ("Discretion at every stage", "Sensitive enquiries are treated with care and confidentiality."),
+    ("Evidence-led thinking", "We prioritise verifiable information over speculation."),
+    ("Structured investigations", "Every engagement follows a defined investigative approach."),
+    ("Client-focused communication", "You receive appropriate updates and clear communication."),
+    ("Responsible methods", "Our work respects applicable laws, privacy and individual rights."),
+]
+why_rows = "".join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in why)
+steps = [
+    ("Initial consultation", "Tell us about your concerns through a confidential initial enquiry."),
+    ("Case assessment", "We assess your requirements, objectives, available information and the appropriate investigative options."),
+    ("Investigation", "Where accepted and legally permissible, we undertake the agreed investigative work."),
+    ("Findings and reporting", "We communicate relevant findings through an appropriate report or agreed deliverable."),
+]
+steps_html = "".join(f'<li><span class="k">Step {i}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(steps, 1))
+
+pages["index.html"] = ("Home", "Discreet private investigation and intelligence services for individuals, families and organisations seeking clarity, reliable information and factual answers.", f'''
+<section class="page-head home-head">
+  <div class="wrap grid">
+    <p class="label">Private intelligence. Professional investigations.</p>
+    <h1>When the truth matters, leave nothing to assumption.</h1>
+    <div class="lead" style="margin-top:clamp(36px,4vw,56px)">
+      <p>Vantage Private Intelligence provides discreet investigative and intelligence services to individuals, families and organisations seeking clarity, reliable information and factual answers.</p>
+    </div>
+    <div class="side">
+      <div class="actions"><a class="btn" href="contact.html">Request a confidential consultation {ARR}</a><a class="btn btn-line" href="services.html">Explore our services</a></div>
+      <p class="small muted" style="display:flex;gap:10px;align-items:center;margin:0">{LOCK} Your enquiry is handled with discretion. Your privacy matters.</p>
+    </div>
+  </div>
+</section>
+{plate("01-hero-architecture.jpg", "A darkened office looking out over a city skyline at dusk")}
+
+<section class="sec">
+  <div class="wrap">
+    {head("Introduction", "Clarity begins with the right information.")}
+    <div class="grid">
+      <div class="cols">
+        <p>Not every situation is as straightforward as it appears. Unanswered questions, conflicting information and uncertain circumstances can make important decisions difficult.</p>
+        <p>At Vantage, we approach sensitive situations through structured investigation, careful information gathering and objective analysis. Whether you&rsquo;re navigating a personal concern, a complex business situation or an important decision, we help you understand the facts.</p>
+      </div>
+      <p class="pull">We don&rsquo;t deal in assumptions. We focus on facts.</p>
+      <p class="after"><a class="link" href="about.html">Discover Vantage</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-top">
+  <div class="wrap">
+    {head("Services", "Investigative services built around the questions that matter.")}
+    <ul class="index">{index_list}</ul>
+    <p style="margin-top:40px"><a class="link" href="services.html">View all services</a></p>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap">
+    {head("Why Vantage", "A more considered approach to investigation.")}
+    <div class="grid"><ul class="rows">{why_rows.replace("<li><h3>", '<li><span class="k"></span><h3>')}</ul></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    {head("Our process", "From uncertainty to informed decisions.")}
+    <div class="grid"><ol class="steps">{steps_html}</ol></div>
+    <p style="margin-top:56px"><a class="link" href="approach.html">Read about our approach</a></p>
+  </div>
+</section>
+
+<section class="sec sec-top">
+  <div class="wrap">
+    <div class="split">
+      <figure class="ph"><img src="assets/img/05-confidential-records.jpg" alt="A leather folio and papers on a dark desk" loading="lazy" width="1920" height="1440"></figure>
+      <div class="tx">
+        <p class="label">Confidentiality</p>
+        <h2>Your privacy is not an afterthought.</h2>
+        <p class="muted">We understand that approaching a private investigation agency can involve deeply personal or commercially sensitive circumstances.</p>
+        <p class="muted">That&rsquo;s why confidentiality informs how we receive enquiries, assess cases, communicate with clients and handle information. Every engagement is approached with discretion and respect.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{close("You don&rsquo;t have to navigate uncertainty alone.", "If something requires closer attention, a professional conversation may be the right place to start. Speak with our team about your concerns and the investigative support you require.")}
+''', "A multi-page website for a private investigation and intelligence consultancy. Navy, black and white editorial design with large serif headings, full-width photography, a services index, an FAQ and a confidential enquiry form. Similar to a law firm or private bank website.")
+
+# ================= ABOUT =================
+values = [("Confidentiality", "Protecting client information."), ("Integrity", "Working with honesty and objectivity."),
+          ("Precision", "Paying attention to relevant details."), ("Professionalism", "Maintaining high standards."),
+          ("Accountability", "Responsible investigative practices."), ("Discretion", "Handling sensitive matters carefully.")]
+values_html = "".join(f"<li><h3>{t}</h3><p>{d}</p></li>" for t, d in values)
+pages["about.html"] = ("About Us", "Vantage Private Intelligence is a professional investigation and intelligence consultancy helping individuals and organisations navigate uncertainty through structured, discreet and responsible investigation.",
+page_head("About Vantage", "Intelligence with purpose. Investigations with integrity.", "<p>Vantage Private Intelligence is a professional investigation and intelligence consultancy established to help individuals and organisations navigate uncertainty through structured, discreet and responsible investigative services.</p>")
++ plate("02-consultation-office.jpg", "A quiet consultation room with leather chairs") + f'''
+<section class="sec">
+  <div class="wrap">
+    {head("Who we are", "Helping clients approach difficult situations with greater clarity.")}
+    <div class="grid">
+      <div class="cols">
+        <p>We recognise that the need for answers often arises during complicated circumstances. A business may need to establish the facts surrounding a suspected internal incident. An individual may need clarity concerning a sensitive personal matter. An organisation may need to verify information before making an important decision.</p>
+        <p>We help individuals, families, legal professionals and organisations establish facts, address uncertainty and make informed decisions. Every assignment is approached with discretion, objectivity and a commitment to responsible intelligence gathering.</p>
+      </div>
+      <p class="pull">Important decisions deserve reliable information.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap grid">
+    <div class="pair">
+      <div><span class="k">Our mission</span><p>To provide professional investigative and intelligence services that help clients uncover facts, understand complex situations and move forward with confidence.</p></div>
+      <div><span class="k">Our vision</span><p>To become a trusted private investigation and intelligence agency recognised for integrity, professionalism, discretion and investigative excellence.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    {head("Our philosophy", "Good investigations begin with good questions.")}
+    <div class="grid">
+      <div class="cols">
+        <div>
+          <p>Every case deserves careful consideration, objective thinking and a clear understanding of its purpose.</p>
+          <p>We do not encourage unnecessary intrusion, speculation or irresponsible information gathering. We believe in investigating responsibly, documenting relevant findings and helping clients make informed decisions.</p>
+        </div>
+        <div>
+          <p class="small muted" style="margin-bottom:12px">What sets our approach apart</p>
+          {lst(["Clear investigative objectives", "Respect for privacy and applicable law", "Structured information gathering", "Objective reporting", "Professional client communication"])}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-top">
+  <div class="wrap">
+    {head("Core values", "The standards behind every engagement.")}
+    <div class="grid"><ul class="values">{values_html}</ul></div>
+  </div>
+</section>
+''' + close("Start with a confidential conversation.", "Tell us what you need to understand. We will tell you honestly whether, and how, we can help."))
+
+# ================= SERVICES =================
+svc = [
+    ("personal", "Personal Investigations", "For individuals seeking answers to sensitive personal concerns.",
+     ["Personal background verification", "Identity and information verification", "Investigation of reported misconduct", "Document and information verification", "Other lawful personal enquiries"], "personal-investigations.html"),
+    ("corporate", "Corporate Investigations", "For businesses seeking to understand internal concerns and protect organisational interests.",
+     ["Suspected employee misconduct", "Internal fraud enquiries", "Corporate intelligence", "Business relationship verification", "Workplace incident investigations", "Vendor and partner due diligence"], "corporate-investigations.html"),
+    ("background-verification", "Background Verification", "Information verification for individuals and organisations.",
+     ["Identity verification", "Employment history verification", "Educational credential verification", "Professional reference checks", "Public-record research where lawfully accessible"], None),
+    ("surveillance", "Surveillance and Observation", "Structured observation assignments where legally authorised.",
+     ["Relevant activity documentation", "Incident observation", "Location-based observation where lawful", "Evidence documentation"], None),
+    ("due-diligence", "Due Diligence and Intelligence", "Helping clients understand who they are doing business with.",
+     ["Business background research", "Corporate relationship mapping", "Publicly available business information", "Risk indicators", "Pre-transaction verification"], None),
+    ("missing-persons", "Missing Persons Enquiries", "Responsible assistance with locating individuals.",
+     ["Information assessment", "Lawful records research", "Review of available leads", "Appropriate referrals and coordination"], None),
+]
+svc_html = ""
+for sid, t, f, items, link in svc:
+    a = f'<a class="link" href="{link}">Read more</a>' if link else f'<a class="link" href="contact.html?type={quote(TYPES[sid])}">Enquire about this service</a>'
+    svc_html += f'''<article class="svc" id="{sid}">
+      <div class="svc-main"><h2>{t}</h2><p>{f}</p>{a}</div>
+      <div class="svc-list"><p class="small muted" style="margin-bottom:12px">Areas of support</p>{lst(items)}</div>
+    </article>'''
+pages["services.html"] = ("Our Services", "Personal and corporate investigations, background verification, surveillance and observation, due diligence and missing persons enquiries.",
+page_head("What we do", "Professional investigative support for complex situations.", "<p>Whether your concern is personal, corporate or informational, our services are designed to help establish facts and provide clarity.</p>")
++ plate("03-analytical-workspace.jpg", "An analyst reviewing printed documents beside a laptop", "short") + f'''
+<section class="sec">
+  <div class="wrap">
+    {svc_html}
+    <div class="grid"><p class="fine">All services are subject to case assessment, legal restrictions, authorisation and operational capability. We do not undertake work involving unlawful access, harassment, stalking or privacy violations.</p></div>
+  </div>
+</section>
+''' + close("Not sure which service fits?", "Describe your situation in confidence. We will assess it and recommend an appropriate, lawful course of action."))
+
+# ================= PERSONAL =================
+pages["personal-investigations.html"] = ("Personal Investigations", "Discreet investigative assistance for individuals seeking clarity on sensitive personal matters that require professional attention.",
+page_head("Personal investigations", "Some questions deserve more than assumptions.", "<p>Personal situations can be complicated, sensitive and emotionally demanding.</p>")
++ plate("09-private-corridor.jpg", "A quiet navy corridor leading to a lit doorway") + f'''
+<section class="sec">
+  <div class="wrap">
+    {head("For individuals and families", "A structured approach when it matters most.")}
+    <div class="grid">
+      <div class="cols">
+        <p>When information is unclear or circumstances require independent verification, having a structured investigative approach can make a difference.</p>
+        <p>Vantage provides discreet investigative assistance for individuals seeking clarity on matters that require professional attention. Every request is assessed individually, and we explain what is appropriate and lawful before any work begins.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec sec-top">
+  <div class="wrap">
+    <div class="split">
+      <figure class="ph"><img src="assets/img/08-evidence-notes.jpg" alt="A person writing notes beside a stack of documents" loading="lazy" width="1920" height="1440"></figure>
+      <div class="tx">
+        <p class="label">Areas of support</p>
+        <h2>How we can help.</h2>
+        {lst(["Personal background checks", "Identity verification", "Verification of relevant information", "Sensitive personal enquiries", "Missing persons enquiries", "Other lawful investigative assignments"])}
+      </div>
+    </div>
+  </div>
+</section>
+''' + close("Speak with someone who will listen first.", "Your initial enquiry is confidential, and there is no obligation to proceed.", btn="Speak with our team confidentially", href="contact.html?type=" + quote(TYPES["personal"])))
+
+# ================= CORPORATE =================
+pages["corporate-investigations.html"] = ("Corporate Investigations", "Investigative and verification support for businesses facing suspected misconduct, fraud indicators, internal concerns and third-party risk.",
+page_head("Corporate investigations", "Protecting business interests begins with understanding the facts.", "<p>Business decisions carry significant consequences. When inconsistencies, suspected misconduct or unusual activities arise, organisations need reliable information before taking action.</p>")
++ plate("06-corporate-meeting.jpg", "Three professionals in discussion at a boardroom table") + f'''
+<section class="sec">
+  <div class="wrap">
+    {head("For organisations", "Reliable information before you act.")}
+    <div class="grid">
+      <div class="cols">
+        <p>Vantage provides investigative and verification support to businesses seeking to understand sensitive organisational concerns.</p>
+        <p>We work with leadership, legal and HR teams to define a clear objective, keep each enquiry proportionate and deliver findings that are objective and well documented.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec sec-top">
+  <div class="wrap">
+    <div class="split rev">
+      <figure class="ph"><img src="assets/img/07-due-diligence-city.jpg" alt="Modern office buildings reflected in glass" loading="lazy" width="1920" height="1280"></figure>
+      <div class="tx">
+        <p class="label">Our corporate services</p>
+        <h2>Support across the organisation.</h2>
+        {lst(["Internal investigations", "Fraud-related enquiries", "Employee background verification", "Business partner due diligence", "Corporate intelligence research", "Vendor verification", "Workplace incident enquiries"])}
+      </div>
+    </div>
+  </div>
+</section>
+''' + close("Discuss a sensitive business matter in confidence.", "Tell us what has happened and what you need to establish. We will outline an appropriate, lawful approach.", btn="Discuss a corporate investigation", href="contact.html?type=" + quote(TYPES["corporate"]), cls="dark"))
+
+# ================= APPROACH =================
+stages = [("Understanding the situation", "We listen to your concerns and establish the nature of the enquiry."),
+          ("Defining the objective", "We identify what needs to be established and determine whether the requested work is appropriate."),
+          ("Planning the investigation", "We outline the proposed approach, scope, timelines and costs."),
+          ("Conducting the investigation", "Once authorised and agreed, the investigation proceeds using lawful and appropriate methods."),
+          ("Reporting", "Relevant findings are communicated in a clear, objective and professional format.")]
+stage_rows = "".join(f'<li><span class="k">Stage {i}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(stages, 1))
+pages["approach.html"] = ("Our Approach", "Every Vantage investigation begins with a clear objective and is purposeful, proportionate and professionally managed.",
+page_head("Our approach", "Every investigation begins with a clear objective.", "<p>We believe investigative work should be purposeful, proportionate and professionally managed. Our process is designed to ensure that every engagement has a defined scope and appropriate expectations.</p>")
++ plate("08-evidence-notes.jpg", "Handwritten notes and printed documents on a navy desk", "short") + f'''
+<section class="sec">
+  <div class="wrap">
+    {head("How we work", "Five stages, each with a purpose.")}
+    <div class="grid"><ul class="rows">{stage_rows}</ul></div>
+  </div>
+</section>
+<section class="sec dark">
+  <div class="wrap">
+    {head("Our commitments", "What you can expect from us.", "No responsible agency should guarantee a particular outcome. We commit to professional processes and honest reporting.")}
+    <div class="grid"><div class="cols"><div>{lst(["Honest advice on whether a matter is suitable for investigation", "Lawful, proportionate and appropriate methods", "Clear scope, timelines and costs agreed in advance"])}</div><div>{lst(["Appropriate updates throughout the engagement", "Objective reporting of relevant findings", "No speculation presented as fact"])}</div></div></div>
+  </div>
+</section>
+''' + close("Begin with stage one.", "Tell us about your situation. Understanding it properly is where every Vantage engagement starts."))
+
+# ================= FAQ =================
+faqs = [
+    ("Is my enquiry confidential?", "We treat enquiries as sensitive and apply appropriate confidentiality and information-handling practices. Specific confidentiality arrangements are explained before engagement."),
+    ("How do I hire a private investigator?", 'Begin by submitting an enquiry through our <a href="contact.html">contact page</a>. Our team can review your requirements and determine whether the matter falls within our services.'),
+    ("How much does a private investigation cost?", "Costs depend on the nature, complexity, location, duration and resources required for an investigation. A quotation is provided following an initial assessment."),
+    ("How long does an investigation take?", "There is no universal timeline. Duration depends on the assignment, available information and investigative requirements."),
+    ("Can I request an investigation anonymously?", "You may make an initial enquiry without disclosing unnecessary personal information. However, identity and authorisation checks may be required before certain services can be accepted."),
+    ("Do you guarantee results?", "No responsible investigation agency should guarantee a particular outcome. We commit to professional processes, appropriate investigative methods and honest reporting."),
+    ("Do you operate outside Nigeria?", "Service availability should be confirmed during consultation. Any work outside our operational jurisdiction may require appropriate local partners and legal authorisation."),
+]
+faq_html = "".join(f'<details><summary>{q}<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>{a}</p></div></details>' for q, a in faqs)
+faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in faqs]})
+pages["faq.html"] = ("FAQs", "Answers to common questions about confidentiality, cost, timelines and how to hire a private investigator with Vantage.",
+page_head("Frequently asked questions", "Questions, answered plainly.", "<p>If your question is not covered here, contact us in confidence and we will respond directly.</p>") + f'''
+<section class="sec sec-top">
+  <div class="wrap grid">
+    <p class="label" style="border-top:1px solid var(--rule-strong);padding-top:20px;margin:0">{len(faqs)} questions</p>
+    <div class="faq">{faq_html}</div>
+    <script type="application/ld+json">{faq_ld}</script>
+  </div>
+</section>
+''' + close("Still have a question?", "Speak with our team. Initial enquiries are handled with discretion.", btn="Contact us"))
+
+# ================= CONTACT =================
+opts = "".join(f'<option>{v}</option>' for v in TYPES.values()) + "<option>Other or not sure</option>"
+def fld(id_, label, inp, cls="", hint="", err="Please complete this field."):
+    h = f'<p class="hint">{hint}</p>' if hint else ""
+    return f'<div class="field {cls}"><label for="{id_}">{label}</label>{inp}<p class="err">{err}</p>{h}</div>'
+fields = "".join([
+    fld("f-name", "Full name", '<input id="f-name" name="name" autocomplete="name" required>'),
+    fld("f-email", "Email address", '<input id="f-email" name="email" type="email" autocomplete="email" required>', err="Please enter a valid email address."),
+    fld("f-phone", "Phone number <span class=\"muted\">(optional)</span>", '<input id="f-phone" name="phone" type="tel" autocomplete="tel">'),
+    fld("f-type", "Type of investigation", f'<select id="f-type" name="type" required><option value="">Select</option>{opts}</select>', err="Please choose one."),
+    fld("f-method", "Preferred contact method", '<select id="f-method" name="method" required><option value="">Select</option><option>Email</option><option>Telephone</option><option>WhatsApp</option></select>', err="Please choose one."),
+    fld("f-time", "Preferred consultation time <span class=\"muted\">(optional)</span>", '<input id="f-time" name="time" placeholder="For example, weekday mornings">'),
+    fld("f-msg", "Brief description of your enquiry", '<textarea id="f-msg" name="message" required></textarea>', cls="f-full", hint="A short outline is enough. Please leave out sensitive details you do not need to share yet."),
+])
+pages["contact.html"] = ("Contact Us", "Contact Vantage Private Intelligence for an initial confidential consultation.",
+page_head("Contact", "Let&rsquo;s establish the facts.", "<p>Have a concern that requires professional investigative attention? Contact Vantage Private Intelligence for an initial confidential consultation.</p>") + f'''
+<section class="sec sec-top">
+  <div class="wrap grid">
+    <div class="contact">
+      <div class="details">
+        <dl>
+          <dt>Email</dt><dd><a data-email data-fill href="mailto:info@vantage.com">info@vantage.com</a></dd>
+          <div data-needs-phone><dt>Telephone</dt><dd><a data-fill href="#">Telephone</a></dd></div>
+          <div data-needs-wa><dt>WhatsApp</dt><dd><a data-fill href="#" target="_blank" rel="noopener">WhatsApp</a></dd></div>
+          <div data-needs-address><dt>Office</dt><dd data-fill></dd></div>
+        </dl>
+        <p class="fineprint">Please do not send evidence or identity documents with an initial enquiry. If documents are needed, we will arrange a properly secured process.</p>
+      </div>
+      <form class="form" id="enquiry-form" novalidate>
+        <div class="fields">{fields}</div>
+        <label class="consent" for="f-consent"><input id="f-consent" name="consent" type="checkbox" required><span>I consent to Vantage using the information I provide to respond to my enquiry, as described in the <a href="privacy.html">privacy policy</a>.</span></label>
+        <div class="actions"><button class="btn" type="submit">Submit confidential enquiry {ARR}</button></div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+''')
+
+# ================= PRIVACY =================
+pages["privacy.html"] = ("Privacy Policy", "How Vantage Private Intelligence collects, uses, protects and retains personal information.",
+page_head("Privacy", "Privacy policy", "<p>Confidentiality is our standard. This notice explains how we handle personal information shared with us.</p>") + '''
+<section class="sec sec-top">
+  <div class="wrap grid">
+    <p class="label" style="border-top:1px solid var(--rule-strong);padding-top:20px;margin:0">Last updated December 2026</p>
+    <div class="prose" style="border-top:1px solid var(--rule-strong);padding-top:20px">
+    <h2>Who we are</h2>
+    <p>Vantage Private Intelligence and Investigations (&ldquo;Vantage&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) provides private investigation and intelligence services. You can contact us about this notice at <a data-email data-fill href="mailto:info@vantage.com">info@vantage.com</a>.</p>
+    <h2>Information we collect</h2>
+    <p>When you contact us we collect the information you choose to provide, which may include your name, email address, phone number, preferred contact method and time, the type of service you are enquiring about and a brief description of your enquiry. This website does not store enquiry form submissions: the form prepares an email that you send to us from your own email app.</p>
+    <p>If you become a client, we may collect further information needed to assess, authorise and carry out an engagement, including identity and authorisation checks. We will explain what is required before collecting it.</p>
+    <h2>How we use information</h2>
+    <ul>
+      <li>To respond to your enquiry and arrange a consultation.</li>
+      <li>To assess whether a matter is appropriate and lawful for us to undertake.</li>
+      <li>To deliver agreed services and communicate with you about them.</li>
+      <li>To meet our legal, regulatory and professional obligations.</li>
+    </ul>
+    <p>We do not sell personal information, and we do not use enquiry information for marketing without your consent.</p>
+    <h2>Legal basis</h2>
+    <p>We process personal information on the basis of your consent, to take steps at your request before entering into an engagement, to perform an engagement, and to comply with legal obligations, in line with applicable data protection law including the Nigeria Data Protection Act 2023.</p>
+    <h2>Sharing</h2>
+    <p>We share information only where necessary: with service providers who support our operations under confidentiality obligations, with professional advisers, with appropriately authorised partners where an engagement requires it and you have agreed, or where required by law.</p>
+    <h2>Security</h2>
+    <p>We apply appropriate technical and organisational measures to protect information against unauthorised access, loss or misuse. Please do not send sensitive evidence or identity documents through ordinary email or the website; where documents are needed we will arrange a secure process.</p>
+    <h2>Retention</h2>
+    <p>We keep enquiry information only as long as needed to respond and to decide whether to proceed. Engagement records are kept for as long as required for the engagement and for our legal, regulatory and professional obligations, after which they are securely deleted or anonymised.</p>
+    <h2>Your rights</h2>
+    <p>Subject to applicable law, you may ask to access, correct or delete your personal information, object to or restrict certain processing, withdraw consent and request a copy of your information. To make a request, contact <a data-email data-fill href="mailto:info@vantage.com">info@vantage.com</a>. You may also complain to the Nigeria Data Protection Commission.</p>
+    <h2>Cookies and third parties</h2>
+    <p>This website does not use advertising or analytics cookies. It loads fonts from Google Fonts, which may receive your IP address as part of delivering them. Links to WhatsApp or other services are governed by those services&rsquo; own policies.</p>
+    <h2>Changes</h2>
+    <p>We may update this notice from time to time. The date above shows when it was last revised.</p>
+    </div>
+  </div>
+</section>
+''')
+
+# ================= 404 =================
+pages["404.html"] = ("Page not found", "The page you were looking for could not be found.",
+page_head("404", "This page could not be found.", "<p>The page may have moved. Return to the homepage or contact us directly.</p>",
+f'<div class="actions"><a class="btn" href="index.html">Return home {ARR}</a><a class="btn btn-line" href="contact.html">Contact us</a></div>'))
+
+BASE = os.environ.get("BASE_PATH", "/")
+for fn, v in pages.items():
+    title, desc, body = v[0], v[1], v[2]
+    search = v[3] if len(v) > 3 else None
+    html = layout(fn, title, desc, body, search)
+    if fn == "404.html":
+        html = html.replace("<head>\n", f'<head>\n<base href="{BASE}">\n', 1)
+    with open(os.path.join(OUT, fn), "w") as f:
+        f.write(html)
+print("wrote", len(pages), "pages")
