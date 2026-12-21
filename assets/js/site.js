@@ -1,41 +1,16 @@
 /* =========================================================
-   VANTAGE SITE SETTINGS — edit these values, nothing else.
-   Phone and WhatsApp use international format, digits only
-   (e.g. "2348012345678"). Leave blank to hide those buttons.
+   VANTAGE SITE SETTINGS
+   The enquiry form opens the visitor's email app addressed to
+   this inbox. Phone, text and WhatsApp links are written into
+   the HTML itself (see build/gen.py to change them site-wide).
    ========================================================= */
 var VANTAGE = {
-  email: "info@vantage.com",
-  phone: "",      // e.g. "2348012345678"
-  whatsapp: "",   // e.g. "2348012345678"
-  address: ""     // e.g. "12 Example Street, Victoria Island, Lagos"
+  email: "info@usevantage.online"
 };
 
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
-
-  /* ---- Contact details ---- */
-  function fmtPhone(d) { return "+" + d.replace(/^(\d{3})(\d{3})(\d{3})(\d+)$/, "$1 $2 $3 $4"); }
-  var waText = encodeURIComponent("Hello Vantage, I would like to request a confidential consultation.");
-
-  document.querySelectorAll("[data-email]").forEach(function (el) {
-    el.href = "mailto:" + VANTAGE.email;
-    if (el.hasAttribute("data-fill")) el.textContent = VANTAGE.email;
-  });
-  document.querySelectorAll("[data-needs-phone]").forEach(function (el) {
-    if (!VANTAGE.phone) { el.hidden = true; return; }
-    var a = el.matches("a") ? el : el.querySelector("a");
-    if (a) { a.href = "tel:+" + VANTAGE.phone; if (a.hasAttribute("data-fill")) a.textContent = fmtPhone(VANTAGE.phone); }
-  });
-  document.querySelectorAll("[data-needs-wa]").forEach(function (el) {
-    if (!VANTAGE.whatsapp) { el.hidden = true; return; }
-    var a = el.matches("a") ? el : el.querySelector("a");
-    if (a) { a.href = "https://wa.me/" + VANTAGE.whatsapp + "?text=" + waText; if (a.hasAttribute("data-fill")) a.textContent = fmtPhone(VANTAGE.whatsapp); }
-  });
-  document.querySelectorAll("[data-needs-address]").forEach(function (el) {
-    if (!VANTAGE.address) { el.hidden = true; return; }
-    var t = el.querySelector("[data-fill]") || el; t.textContent = VANTAGE.address;
-  });
 
   /* ---- Mobile menu ---- */
   var toggle = document.querySelector(".burger");

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mypalneeds.github.io/vantage/sitemap.xml
+Sitemap: https://usevantage.online/sitemap.xml
