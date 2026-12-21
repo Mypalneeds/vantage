@@ -5,7 +5,7 @@
    the HTML itself (see build/gen.py to change them site-wide).
    ========================================================= */
 var VANTAGE = {
-  email: "info@usevantage.com"
+  email: "info@usevantage.online"
 };
 
 (function () {

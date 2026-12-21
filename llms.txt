@@ -2,15 +2,15 @@
 
 > Vantage Private Intelligence and Investigations is a private investigation and intelligence consultancy serving individuals, families, legal professionals and organisations, working with clients worldwide. Tagline: The truth is worth finding. It provides discreet, lawful investigative services and does not guarantee outcomes.
 
-Contact: email info@usevantage.com, call or text +1 (650) 336-5348, WhatsApp +1 (480) 939-8975. Enquiries: https://usevantage.com/contact.html
+Contact: email info@usevantage.online, call or text +1 (650) 336-5348, WhatsApp +1 (480) 939-8975. Enquiries: https://usevantage.online/contact.html
 
 ## Services
-- [Personal Investigations](https://usevantage.com/personal-investigations.html): Discreet, lawful investigative assistance for individuals dealing with sensitive personal circumstances and unresolved questions.
-- [Corporate Investigations](https://usevantage.com/corporate-investigations.html): Investigative support for organisations facing suspected misconduct, internal fraud, workplace incidents and third-party risk.
-- [Background Verification](https://usevantage.com/services.html#background-verification): Verification of identities, employment history, educational credentials, professional references and lawfully accessible public records.
-- [Surveillance and Observation](https://usevantage.com/services.html#surveillance): Structured, legally authorised observation assignments to establish facts and document relevant activity.
-- [Due Diligence and Intelligence](https://usevantage.com/services.html#due-diligence): Business background research, relationship mapping and pre-transaction verification before partnerships and deals.
-- [Missing Persons Enquiries](https://usevantage.com/services.html#missing-persons): Responsible assistance with locating individuals through lawful records research and review of available leads.
+- [Personal Investigations](https://usevantage.online/personal-investigations.html): Discreet, lawful investigative assistance for individuals dealing with sensitive personal circumstances and unresolved questions.
+- [Corporate Investigations](https://usevantage.online/corporate-investigations.html): Investigative support for organisations facing suspected misconduct, internal fraud, workplace incidents and third-party risk.
+- [Background Verification](https://usevantage.online/services.html#background-verification): Verification of identities, employment history, educational credentials, professional references and lawfully accessible public records.
+- [Surveillance and Observation](https://usevantage.online/services.html#surveillance): Structured, legally authorised observation assignments to establish facts and document relevant activity.
+- [Due Diligence and Intelligence](https://usevantage.online/services.html#due-diligence): Business background research, relationship mapping and pre-transaction verification before partnerships and deals.
+- [Missing Persons Enquiries](https://usevantage.online/services.html#missing-persons): Responsible assistance with locating individuals through lawful records research and review of available leads.
 
 ## How an engagement works
 1. Understanding the situation: the client's concerns and the nature of the enquiry.
@@ -50,12 +50,12 @@ Contact: email info@usevantage.com, call or text +1 (650) 336-5348, WhatsApp +1 
 - Q: Are scope and cost agreed before work starts? A: Yes. The proposed approach, scope, timelines and costs are outlined during planning, and the investigation proceeds only once it is authorised and agreed.
 
 ## Pages
-- [Home](https://usevantage.com/)
-- [Our Services](https://usevantage.com/services.html)
-- [Personal Investigations](https://usevantage.com/personal-investigations.html)
-- [Corporate Investigations](https://usevantage.com/corporate-investigations.html)
-- [Contact Us](https://usevantage.com/contact.html)
-- [FAQs](https://usevantage.com/faq.html)
-- [About Us](https://usevantage.com/about.html)
-- [Our Approach](https://usevantage.com/approach.html)
-- [Privacy Policy](https://usevantage.com/privacy.html)
+- [Home](https://usevantage.online/)
+- [Our Services](https://usevantage.online/services.html)
+- [Personal Investigations](https://usevantage.online/personal-investigations.html)
+- [Corporate Investigations](https://usevantage.online/corporate-investigations.html)
+- [Contact Us](https://usevantage.online/contact.html)
+- [FAQs](https://usevantage.online/faq.html)
+- [About Us](https://usevantage.online/about.html)
+- [Our Approach](https://usevantage.online/approach.html)
+- [Privacy Policy](https://usevantage.online/privacy.html)

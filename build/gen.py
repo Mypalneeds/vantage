@@ -6,7 +6,7 @@ OUT = sys.argv[1]
 SITE = "Vantage Private Intelligence"
 
 # ---- Contact details: edit here and rebuild ----
-EMAIL = "info@usevantage.com"
+EMAIL = "info@usevantage.online"
 PHONE = "+16503365348"          # calls and text messages
 PHONE_SHOW = "+1 (650) 336-5348"
 WHATSAPP = "14809398975"        # digits only, used for wa.me links
@@ -87,7 +87,7 @@ FOOTER = f'''<footer class="site-footer">
 <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
 <script src="assets/js/site.js" defer></script>'''
 
-SITE_URL = os.environ.get("SITE_URL", "https://usevantage.com/")
+SITE_URL = os.environ.get("SITE_URL", "https://usevantage.online/")
 ORG_ID = SITE_URL + "#organization"
 SEO = {
   "index.html": ("Vantage Private Intelligence | Private Investigators Worldwide", "Home"),
