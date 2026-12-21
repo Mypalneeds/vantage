@@ -90,9 +90,9 @@ FOOTER = f'''<footer class="site-footer">
 SITE_URL = os.environ.get("SITE_URL", "https://usevantage.com/")
 ORG_ID = SITE_URL + "#organization"
 SEO = {
-  "index.html": ("Vantage Private Intelligence | Private Investigators in Nigeria", "Home"),
+  "index.html": ("Vantage Private Intelligence | Private Investigators Worldwide", "Home"),
   "about.html": ("About Vantage | Private Intelligence & Investigation Consultancy", "About Us"),
-  "services.html": ("Private Investigation Services in Nigeria | Vantage", "Our Services"),
+  "services.html": ("International Private Investigation Services | Vantage", "Our Services"),
   "personal-investigations.html": ("Personal Investigations & Background Checks | Vantage", "Personal Investigations"),
   "corporate-investigations.html": ("Corporate Investigations, Fraud & Due Diligence | Vantage", "Corporate Investigations"),
   "approach.html": ("How a Private Investigation Works | Vantage Approach", "Our Approach"),
@@ -119,7 +119,7 @@ def org_ld():
       "slogan": "The truth is worth finding.",
       "description": "Private investigation and intelligence consultancy providing discreet, lawful investigative services to individuals, families, legal professionals and organisations.",
       "url": SITE_URL, "logo": SITE_URL + "assets/brand/favicon-512.png", "image": SITE_URL + "assets/img/01-hero-architecture.jpg",
-      "email": EMAIL, "telephone": PHONE, "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": PHONE, "email": EMAIL}, {"@type": "ContactPoint", "contactType": "WhatsApp", "telephone": "+" + WHATSAPP, "url": "https://wa.me/" + WHATSAPP}], "areaServed": {"@type": "Country", "name": "Nigeria"},
+      "email": EMAIL, "telephone": PHONE, "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": PHONE, "email": EMAIL}, {"@type": "ContactPoint", "contactType": "WhatsApp", "telephone": "+" + WHATSAPP, "url": "https://wa.me/" + WHATSAPP}], "areaServed": "Worldwide",
       "knowsAbout": ["Private investigation", "Background verification", "Corporate investigations", "Fraud enquiries", "Due diligence", "Surveillance and observation", "Missing persons enquiries", "Corporate intelligence"],
       "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Investigative services", "itemListElement": [
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "url": SITE_URL + u, "description": d}} for n, u, d in SERVICE_LIST]},
@@ -144,22 +144,22 @@ def ld_for(page, title, desc, faqs):
     graph.append(wp)
     if page in ("personal-investigations.html", "corporate-investigations.html"):
         n, u, d = [s for s in SERVICE_LIST if s[1] == page][0]
-        graph.append({"@type": "Service", "name": n, "serviceType": n, "description": d, "url": url, "provider": {"@id": ORG_ID}, "areaServed": {"@type": "Country", "name": "Nigeria"}})
+        graph.append({"@type": "Service", "name": n, "serviceType": n, "description": d, "url": url, "provider": {"@id": ORG_ID}, "areaServed": "Worldwide"})
     if page == "services.html":
         graph.append({"@type": "ItemList", "name": "Vantage investigative services", "itemListElement": [
             {"@type": "ListItem", "position": i, "item": {"@type": "Service", "name": n, "url": SITE_URL + u, "description": d, "provider": {"@id": ORG_ID}}} for i, (n, u, d) in enumerate(SERVICE_LIST, 1)]})
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
 
 DESC = {
-  "index.html": "Vantage Private Intelligence: discreet, lawful private investigations in Nigeria for individuals, families and businesses. Request a confidential consultation.",
+  "index.html": "Vantage Private Intelligence: discreet, lawful private investigations worldwide for individuals, families and businesses. Request a confidential consultation.",
   "about.html": "Vantage is a private intelligence and investigation consultancy built on confidentiality, integrity and evidence-led, lawful methods. Learn how we work.",
-  "services.html": "Personal and corporate investigations, background verification, surveillance, due diligence and missing persons enquiries in Nigeria. Lawful and discreet.",
+  "services.html": "Personal and corporate investigations, background verification, surveillance, due diligence and missing persons enquiries, worldwide. Lawful and discreet.",
   "personal-investigations.html": "Discreet personal investigations: background checks, identity and information verification and sensitive personal enquiries. Lawful and confidential.",
   "corporate-investigations.html": "Corporate investigations for employee misconduct, internal fraud, workplace incidents and vendor or partner due diligence. Objective, lawful reporting.",
   "approach.html": "How a Vantage private investigation works: five stages from understanding your situation to objective reporting, with scope and cost agreed first.",
-  "faq.html": "Answers on private investigator cost, confidentiality, timelines, anonymous enquiries and working outside Nigeria, from Vantage Private Intelligence.",
+  "faq.html": "Answers on private investigator cost, confidentiality, timelines, anonymous enquiries and international enquiries, from Vantage Private Intelligence.",
   "contact.html": "Contact Vantage Private Intelligence for a confidential consultation with a private investigator. Share a short outline; no obligation to proceed.",
-  "privacy.html": "How Vantage Private Intelligence collects, uses, protects and retains personal information under the Nigeria Data Protection Act 2023.",
+  "privacy.html": "How Vantage Private Intelligence collects, uses, protects and retains personal information.",
 }
 
 def layout(page, title, desc, body, search=None, faqs=None):
@@ -586,7 +586,7 @@ faqs = [
     ("How long does an investigation take?", "There is no universal timeline. Duration depends on the assignment, available information and investigative requirements."),
     ("Can I request an investigation anonymously?", "You may make an initial enquiry without disclosing unnecessary personal information. However, identity and authorisation checks may be required before certain services can be accepted."),
     ("Do you guarantee results?", "No responsible investigation agency should guarantee a particular outcome. We commit to professional processes, appropriate investigative methods and honest reporting."),
-    ("Do you operate outside Nigeria?", "Service availability should be confirmed during consultation. Any work outside our operational jurisdiction may require appropriate local partners and legal authorisation."),
+    ("Do you work internationally?", "Yes. Vantage works with clients around the world. Availability for a particular country is confirmed during consultation, and some assignments may require appropriate local partners and legal authorisation."),
 ]
 faq_html = "".join(f'<details><summary>{q}<span class="pm" aria-hidden="true"></span></summary><div class="a"><p>{a}</p></div></details>' for q, a in faqs)
 faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in faqs]})
@@ -664,7 +664,7 @@ page_head("Privacy", "Privacy policy", "<p>Confidentiality is our standard. This
     </ul>
     <p>We do not sell personal information, and we do not use enquiry information for marketing without your consent.</p>
     <h2>Legal basis</h2>
-    <p>We process personal information on the basis of your consent, to take steps at your request before entering into an engagement, to perform an engagement, and to comply with legal obligations, in line with applicable data protection law including the Nigeria Data Protection Act 2023.</p>
+    <p>We process personal information on the basis of your consent, to take steps at your request before entering into an engagement, to perform an engagement, and to comply with legal obligations, in line with the data protection laws that apply where we and our clients operate.</p>
     <h2>Sharing</h2>
     <p>We share information only where necessary: with service providers who support our operations under confidentiality obligations, with professional advisers, with appropriately authorised partners where an engagement requires it and you have agreed, or where required by law.</p>
     <h2>Security</h2>
@@ -672,7 +672,7 @@ page_head("Privacy", "Privacy policy", "<p>Confidentiality is our standard. This
     <h2>Retention</h2>
     <p>We keep enquiry information only as long as needed to respond and to decide whether to proceed. Engagement records are kept for as long as required for the engagement and for our legal, regulatory and professional obligations, after which they are securely deleted or anonymised.</p>
     <h2>Your rights</h2>
-    <p>Subject to applicable law, you may ask to access, correct or delete your personal information, object to or restrict certain processing, withdraw consent and request a copy of your information. To make a request, contact <a href="mailto:{EMAIL}">{EMAIL}</a>. You may also complain to the Nigeria Data Protection Commission.</p>
+    <p>Subject to applicable law, you may ask to access, correct or delete your personal information, object to or restrict certain processing, withdraw consent and request a copy of your information. To make a request, contact <a href="mailto:{EMAIL}">{EMAIL}</a>. You may also have the right to complain to the data protection authority where you live.</p>
     <h2>Cookies and third parties</h2>
     <p>This website does not use advertising or analytics cookies. It loads fonts from Google Fonts, which may receive your IP address as part of delivering them. Links to WhatsApp or other services are governed by those services&rsquo; own policies.</p>
     <h2>Changes</h2>
@@ -717,7 +717,7 @@ open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSi
 
 def plain(t): return re.sub("<[^>]+>", "", t).replace("&rsquo;", "'").replace("&ldquo;", '"').replace("&rdquo;", '"').replace("&amp;", "&")
 L = ["# Vantage Private Intelligence", "",
-     "> Vantage Private Intelligence and Investigations is a private investigation and intelligence consultancy serving individuals, families, legal professionals and organisations, with Nigeria as its primary market. Tagline: The truth is worth finding. It provides discreet, lawful investigative services and does not guarantee outcomes.", "",
+     "> Vantage Private Intelligence and Investigations is a private investigation and intelligence consultancy serving individuals, families, legal professionals and organisations, working with clients worldwide. Tagline: The truth is worth finding. It provides discreet, lawful investigative services and does not guarantee outcomes.", "",
      f"Contact: email {EMAIL}, call or text {PHONE_SHOW}, WhatsApp {WHATSAPP_SHOW}. Enquiries: " + SITE_URL + "contact.html", "",
      "## Services"]
 for n, u, d in SERVICE_LIST:
