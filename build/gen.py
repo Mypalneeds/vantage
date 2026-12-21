@@ -5,9 +5,17 @@ from urllib.parse import quote
 OUT = sys.argv[1]
 SITE = "Vantage Private Intelligence"
 
+# ---- Contact details: edit here and rebuild ----
+EMAIL = "info@usevantage.com"
+PHONE = "+16503365348"          # calls and text messages
+PHONE_SHOW = "+1 (650) 336-5348"
+WHATSAPP = "14809398975"        # digits only, used for wa.me links
+WHATSAPP_SHOW = "+1 (480) 939-8975"
+WA_TEXT = "Hello%20Vantage%2C%20I%20would%20like%20to%20request%20a%20confidential%20consultation."
+WA_URL = f"https://wa.me/{WHATSAPP}?text={WA_TEXT}"
+
 ARR = '<svg class="arrow" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h17M12.5 .5 17 5l-4.5 4.5"/></svg>'
 LOCK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="1"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>'
-WA = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.230-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.230 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>'
 
 LOGO_W, LOGO_H = 926, 146
 
@@ -61,9 +69,10 @@ FOOTER = f'''<footer class="site-footer">
       <div class="f-col">
         <h4>Contact</h4>
         <ul>
-          <li><a data-email data-fill href="mailto:info@vantage.com">info@vantage.com</a></li>
-          <li data-needs-phone><a data-fill href="#">Telephone</a></li>
-          <li data-needs-wa><a data-fill href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a class="ci" href="mailto:{EMAIL}"><i class="fa-regular fa-envelope fa-fw" aria-hidden="true"></i>{EMAIL}</a></li>
+          <li><a class="ci" href="tel:{PHONE}"><i class="fa-solid fa-phone fa-fw" aria-hidden="true"></i>{PHONE_SHOW}</a></li>
+          <li><a class="ci" href="sms:{PHONE}"><i class="fa-regular fa-comment fa-fw" aria-hidden="true"></i>Send a text</a></li>
+          <li><a class="ci" href="{WA_URL}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp fa-fw" aria-hidden="true"></i>{WHATSAPP_SHOW}</a></li>
           <li><a href="contact.html">Confidential enquiry</a></li>
         </ul>
       </div>
@@ -74,10 +83,11 @@ FOOTER = f'''<footer class="site-footer">
     </div>
   </div>
 </footer>
-<a class="wa" data-needs-wa href="#" target="_blank" rel="noopener" aria-label="Message Vantage on WhatsApp">{WA}</a>
-<script src="assets/js/site.js"></script>'''
+<a class="wa" href="{WA_URL}" target="_blank" rel="noopener" aria-label="Message Vantage on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+<script src="assets/js/site.js" defer></script>'''
 
-SITE_URL = os.environ.get("SITE_URL", "https://mypalneeds.github.io/vantage/")
+SITE_URL = os.environ.get("SITE_URL", "https://usevantage.com/")
 ORG_ID = SITE_URL + "#organization"
 SEO = {
   "index.html": ("Vantage Private Intelligence | Private Investigators in Nigeria", "Home"),
@@ -109,7 +119,7 @@ def org_ld():
       "slogan": "The truth is worth finding.",
       "description": "Private investigation and intelligence consultancy providing discreet, lawful investigative services to individuals, families, legal professionals and organisations.",
       "url": SITE_URL, "logo": SITE_URL + "assets/brand/favicon-512.png", "image": SITE_URL + "assets/img/01-hero-architecture.jpg",
-      "email": "info@vantage.com", "areaServed": {"@type": "Country", "name": "Nigeria"},
+      "email": EMAIL, "telephone": PHONE, "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": PHONE, "email": EMAIL}, {"@type": "ContactPoint", "contactType": "WhatsApp", "telephone": "+" + WHATSAPP, "url": "https://wa.me/" + WHATSAPP}], "areaServed": {"@type": "Country", "name": "Nigeria"},
       "knowsAbout": ["Private investigation", "Background verification", "Corporate investigations", "Fraud enquiries", "Due diligence", "Surveillance and observation", "Missing persons enquiries", "Corporate intelligence"],
       "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Investigative services", "itemListElement": [
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "url": SITE_URL + u, "description": d}} for n, u, d in SERVICE_LIST]},
@@ -190,9 +200,9 @@ def layout(page, title, desc, body, search=None, faqs=None):
 <link rel="manifest" href="site.webmanifest">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">{preload}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">{ld_for(page, full, desc, faqs)}</script>
 </head>
@@ -247,7 +257,7 @@ def close(h2, lead, btn="Request a confidential consultation", href="contact.htm
       <p class="label">Confidential consultation</p>
       <h2>{h2}</h2>
       <p class="lead">{lead}</p>
-      <div class="actions"><a class="btn" href="{href}">{btn} {ARR}</a><a class="btn btn-line" data-email href="mailto:info@vantage.com">Email us</a></div>
+      <div class="actions"><a class="btn" href="{href}">{btn} {ARR}</a><a class="btn btn-line" href="mailto:{EMAIL}">Email us</a></div>
       <p class="close-note">{LOCK} Discretion. Intelligence. Evidence.</p>
     </div>
     <div class="close-panel">
@@ -611,11 +621,15 @@ page_head("Contact", "Let&rsquo;s establish the facts.", "<p>Have a concern that
     <div class="contact">
       <div class="details">
         <dl>
-          <dt>Email</dt><dd><a data-email data-fill href="mailto:info@vantage.com">info@vantage.com</a></dd>
-          <div data-needs-phone><dt>Telephone</dt><dd><a data-fill href="#">Telephone</a></dd></div>
-          <div data-needs-wa><dt>WhatsApp</dt><dd><a data-fill href="#" target="_blank" rel="noopener">WhatsApp</a></dd></div>
-          <div data-needs-address><dt>Office</dt><dd data-fill></dd></div>
+          <dt>Email</dt><dd><a class="ci" href="mailto:{EMAIL}"><i class="fa-regular fa-envelope fa-fw" aria-hidden="true"></i>{EMAIL}</a></dd>
+          <dt>Call or text</dt><dd><a class="ci" href="tel:{PHONE}"><i class="fa-solid fa-phone fa-fw" aria-hidden="true"></i>{PHONE_SHOW}</a></dd>
+          <dt>WhatsApp</dt><dd><a class="ci" href="{WA_URL}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp fa-fw" aria-hidden="true"></i>{WHATSAPP_SHOW}</a></dd>
         </dl>
+        <div class="quick">
+          <a class="btn" href="tel:{PHONE}"><i class="fa-solid fa-phone" aria-hidden="true"></i>Call</a>
+          <a class="btn btn-line" href="sms:{PHONE}"><i class="fa-regular fa-comment" aria-hidden="true"></i>Text</a>
+          <a class="btn btn-line" href="{WA_URL}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
+        </div>
         <p class="fineprint">Please do not send evidence or identity documents with an initial enquiry. If documents are needed, we will arrange a properly secured process.</p>
       </div>
       <form class="form" id="enquiry-form" novalidate>
@@ -631,13 +645,13 @@ page_head("Contact", "Let&rsquo;s establish the facts.", "<p>Have a concern that
 
 # ================= PRIVACY =================
 pages["privacy.html"] = ("Privacy Policy", "How Vantage Private Intelligence collects, uses, protects and retains personal information.",
-page_head("Privacy", "Privacy policy", "<p>Confidentiality is our standard. This notice explains how we handle personal information shared with us.</p>") + '''
+page_head("Privacy", "Privacy policy", "<p>Confidentiality is our standard. This notice explains how we handle personal information shared with us.</p>") + f'''
 <section class="sec sec-top">
   <div class="wrap grid">
     <p class="label" style="border-top:1px solid var(--rule-strong);padding-top:20px;margin:0">Last updated December 2026</p>
     <div class="prose" style="border-top:1px solid var(--rule-strong);padding-top:20px">
     <h2>Who we are</h2>
-    <p>Vantage Private Intelligence and Investigations (&ldquo;Vantage&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) provides private investigation and intelligence services. You can contact us about this notice at <a data-email data-fill href="mailto:info@vantage.com">info@vantage.com</a>.</p>
+    <p>Vantage Private Intelligence and Investigations (&ldquo;Vantage&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) provides private investigation and intelligence services. You can contact us about this notice at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
     <h2>Information we collect</h2>
     <p>When you contact us we collect the information you choose to provide, which may include your name, email address, phone number, preferred contact method and time, the type of service you are enquiring about and a brief description of your enquiry. This website does not store enquiry form submissions: the form prepares an email that you send to us from your own email app.</p>
     <p>If you become a client, we may collect further information needed to assess, authorise and carry out an engagement, including identity and authorisation checks. We will explain what is required before collecting it.</p>
@@ -658,7 +672,7 @@ page_head("Privacy", "Privacy policy", "<p>Confidentiality is our standard. This
     <h2>Retention</h2>
     <p>We keep enquiry information only as long as needed to respond and to decide whether to proceed. Engagement records are kept for as long as required for the engagement and for our legal, regulatory and professional obligations, after which they are securely deleted or anonymised.</p>
     <h2>Your rights</h2>
-    <p>Subject to applicable law, you may ask to access, correct or delete your personal information, object to or restrict certain processing, withdraw consent and request a copy of your information. To make a request, contact <a data-email data-fill href="mailto:info@vantage.com">info@vantage.com</a>. You may also complain to the Nigeria Data Protection Commission.</p>
+    <p>Subject to applicable law, you may ask to access, correct or delete your personal information, object to or restrict certain processing, withdraw consent and request a copy of your information. To make a request, contact <a href="mailto:{EMAIL}">{EMAIL}</a>. You may also complain to the Nigeria Data Protection Commission.</p>
     <h2>Cookies and third parties</h2>
     <p>This website does not use advertising or analytics cookies. It loads fonts from Google Fonts, which may receive your IP address as part of delivering them. Links to WhatsApp or other services are governed by those services&rsquo; own policies.</p>
     <h2>Changes</h2>
@@ -704,7 +718,7 @@ open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSi
 def plain(t): return re.sub("<[^>]+>", "", t).replace("&rsquo;", "'").replace("&ldquo;", '"').replace("&rdquo;", '"').replace("&amp;", "&")
 L = ["# Vantage Private Intelligence", "",
      "> Vantage Private Intelligence and Investigations is a private investigation and intelligence consultancy serving individuals, families, legal professionals and organisations, with Nigeria as its primary market. Tagline: The truth is worth finding. It provides discreet, lawful investigative services and does not guarantee outcomes.", "",
-     "Contact: info@vantage.com. Enquiries: " + SITE_URL + "contact.html", "",
+     f"Contact: email {EMAIL}, call or text {PHONE_SHOW}, WhatsApp {WHATSAPP_SHOW}. Enquiries: " + SITE_URL + "contact.html", "",
      "## Services"]
 for n, u, d in SERVICE_LIST:
     L.append(f"- [{n}]({SITE_URL}{u}): {d}")

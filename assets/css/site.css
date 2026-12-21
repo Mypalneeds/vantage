@@ -25,6 +25,23 @@
   --navy-2:#1B2D49;
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
+/* Bootstrap 5 is loaded before this file. These rules keep its defaults
+   (reboot, .btn, .nav, .lead) from changing the Vantage design. */
+body{text-align:left}
+a:hover{color:inherit}
+h4,h5,h6{margin:0;line-height:inherit;font-size:inherit;font-weight:inherit;color:inherit}
+dt{font-weight:400}
+dd{margin-left:0}
+ol,ul{padding-left:40px}
+summary{display:block}
+label{display:inline}
+.lead{font-weight:400}
+.nav{flex-wrap:nowrap;margin:0;padding-left:0;list-style:none}
+.btn{border-radius:0;user-select:auto;vertical-align:baseline;text-align:center;line-height:1;font-weight:500}
+.btn:hover,.btn:focus-visible,.btn:active,.btn:first-child:active,:not(.btn-check)+.btn:active{border-color:var(--ink);box-shadow:none}
+.btn:active,.btn:first-child:active,:not(.btn-check)+.btn:active{background:var(--ink);color:var(--white)}
+.btn-line:active,.btn-line:first-child:active{background:var(--ink);color:var(--white)}
+
 html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
 body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 img{display:block;max-width:100%}
@@ -444,3 +461,11 @@ a.link:hover{color:var(--navy)}
 @keyframes mark{to{transform:translateX(-50%)}}
 @media (max-width:960px){.close-main,.close-panel{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.close-mark{animation:none}}
+
+/* Contact links with Font Awesome icons */
+.ci{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.ci i{width:1.1em;opacity:.75}
+.ci:hover{text-decoration:underline;text-underline-offset:4px}
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 28px}
+.quick .btn{min-height:46px;padding:0 20px;font-size:.875rem;gap:10px}
+.wa i{font-size:28px;line-height:1}

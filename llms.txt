@@ -2,15 +2,15 @@
 
 > Vantage Private Intelligence and Investigations is a private investigation and intelligence consultancy serving individuals, families, legal professionals and organisations, with Nigeria as its primary market. Tagline: The truth is worth finding. It provides discreet, lawful investigative services and does not guarantee outcomes.
 
-Contact: info@vantage.com. Enquiries: https://mypalneeds.github.io/vantage/contact.html
+Contact: email info@usevantage.com, call or text +1 (650) 336-5348, WhatsApp +1 (480) 939-8975. Enquiries: https://usevantage.com/contact.html
 
 ## Services
-- [Personal Investigations](https://mypalneeds.github.io/vantage/personal-investigations.html): Discreet, lawful investigative assistance for individuals dealing with sensitive personal circumstances and unresolved questions.
-- [Corporate Investigations](https://mypalneeds.github.io/vantage/corporate-investigations.html): Investigative support for organisations facing suspected misconduct, internal fraud, workplace incidents and third-party risk.
-- [Background Verification](https://mypalneeds.github.io/vantage/services.html#background-verification): Verification of identities, employment history, educational credentials, professional references and lawfully accessible public records.
-- [Surveillance and Observation](https://mypalneeds.github.io/vantage/services.html#surveillance): Structured, legally authorised observation assignments to establish facts and document relevant activity.
-- [Due Diligence and Intelligence](https://mypalneeds.github.io/vantage/services.html#due-diligence): Business background research, relationship mapping and pre-transaction verification before partnerships and deals.
-- [Missing Persons Enquiries](https://mypalneeds.github.io/vantage/services.html#missing-persons): Responsible assistance with locating individuals through lawful records research and review of available leads.
+- [Personal Investigations](https://usevantage.com/personal-investigations.html): Discreet, lawful investigative assistance for individuals dealing with sensitive personal circumstances and unresolved questions.
+- [Corporate Investigations](https://usevantage.com/corporate-investigations.html): Investigative support for organisations facing suspected misconduct, internal fraud, workplace incidents and third-party risk.
+- [Background Verification](https://usevantage.com/services.html#background-verification): Verification of identities, employment history, educational credentials, professional references and lawfully accessible public records.
+- [Surveillance and Observation](https://usevantage.com/services.html#surveillance): Structured, legally authorised observation assignments to establish facts and document relevant activity.
+- [Due Diligence and Intelligence](https://usevantage.com/services.html#due-diligence): Business background research, relationship mapping and pre-transaction verification before partnerships and deals.
+- [Missing Persons Enquiries](https://usevantage.com/services.html#missing-persons): Responsible assistance with locating individuals through lawful records research and review of available leads.
 
 ## How an engagement works
 1. Understanding the situation: the client's concerns and the nature of the enquiry.
@@ -50,12 +50,12 @@ Contact: info@vantage.com. Enquiries: https://mypalneeds.github.io/vantage/conta
 - Q: Are scope and cost agreed before work starts? A: Yes. The proposed approach, scope, timelines and costs are outlined during planning, and the investigation proceeds only once it is authorised and agreed.
 
 ## Pages
-- [Home](https://mypalneeds.github.io/vantage/)
-- [Our Services](https://mypalneeds.github.io/vantage/services.html)
-- [Personal Investigations](https://mypalneeds.github.io/vantage/personal-investigations.html)
-- [Corporate Investigations](https://mypalneeds.github.io/vantage/corporate-investigations.html)
-- [Contact Us](https://mypalneeds.github.io/vantage/contact.html)
-- [FAQs](https://mypalneeds.github.io/vantage/faq.html)
-- [About Us](https://mypalneeds.github.io/vantage/about.html)
-- [Our Approach](https://mypalneeds.github.io/vantage/approach.html)
-- [Privacy Policy](https://mypalneeds.github.io/vantage/privacy.html)
+- [Home](https://usevantage.com/)
+- [Our Services](https://usevantage.com/services.html)
+- [Personal Investigations](https://usevantage.com/personal-investigations.html)
+- [Corporate Investigations](https://usevantage.com/corporate-investigations.html)
+- [Contact Us](https://usevantage.com/contact.html)
+- [FAQs](https://usevantage.com/faq.html)
+- [About Us](https://usevantage.com/about.html)
+- [Our Approach](https://usevantage.com/approach.html)
+- [Privacy Policy](https://usevantage.com/privacy.html)
